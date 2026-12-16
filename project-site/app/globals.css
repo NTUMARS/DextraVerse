@@ -85,6 +85,15 @@ html{scroll-padding-top:40px}
 .teleoperation-video{margin:0;min-width:0;overflow:hidden;border:1px solid var(--border);border-radius:5px;background:#fcfaf8}
 .teleoperation-video video{display:block;width:100%;aspect-ratio:16/9;object-fit:contain;background:#211b17}
 .teleoperation-video figcaption{font-size:1rem;line-height:1.3;padding:11px 14px;font-weight:600}
+.teleoperation-tasks{margin-top:38px}
+.teleoperation-tasks>h3{font-size:1.3rem;letter-spacing:-.02em;font-weight:600;line-height:1.2;margin:0 0 16px}
+.teleoperation-task-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:18px}
+.teleoperation-task{grid-column:span 2}
+.teleoperation-task.two-view{grid-column:span 3}
+.teleoperation-task.two-view video{aspect-ratio:32/9}
+.teleoperation-task figcaption span{font-weight:400;color:var(--muted-foreground);margin-left:8px}
+@media(max-width:850px){.teleoperation-task.two-view{grid-column:span 6}.teleoperation-task{grid-column:span 2}}
+@media(max-width:600px){.teleoperation-tasks{margin-top:30px}.teleoperation-task-grid{gap:16px}.teleoperation-task,.teleoperation-task.two-view{grid-column:span 6}.teleoperation-task figcaption span{display:block;margin-left:0}}
 .teleoperation-results{min-width:0;display:flex;flex-direction:column;justify-content:space-between;gap:23px}
 .teleoperation-results h3{font-size:1.3rem;letter-spacing:-.02em;font-weight:600;line-height:1.2;margin:0}
 .collection-efficiency{padding:20px;background:#fcf6f0;border:1px solid #ecdbcb;border-radius:5px}
@@ -277,3 +286,5 @@ html{scroll-padding-top:86px}
 .wiki{max-width:1500px}
 /* Phones: the two tactile tables keep their row labels pinned while the columns scroll. */
 @media(max-width:560px){.config-matrix{min-width:500px}.config-matrix thead td{width:132px}.config-matrix caption{padding:14px 14px 4px;font-size:.82rem}.config-matrix caption span{display:block;max-width:calc(90vw - 30px);position:sticky;left:14px}.config-matrix tbody th{padding:10px 12px;white-space:normal}.config-matrix tbody th strong{font-size:.9rem}.config-matrix tbody th span,.config-matrix thead th span{font-size:.7rem}.config-matrix tbody td svg{width:30px;height:30px}.config-matrix thead td,.config-matrix tbody th,.heat thead td,.heat tbody th{position:sticky;left:0;z-index:1;background:#fff}.config-matrix thead td,.config-matrix tbody th{box-shadow:1px 0 0 var(--border)}.heat{min-width:640px}.heat tbody th{white-space:normal;width:104px;font-size:.8rem;line-height:1.3;padding:0 8px 0 4px}.heat tbody th strong{display:block;margin:0}}
+@media(min-width:701px){.hero-focused{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}.hero-focused .hero-visual{min-height:0;height:auto;aspect-ratio:4/3}}
+@media(min-width:1000px){.hero-focused{grid-template-columns:minmax(600px,1.5fr) minmax(0,1fr)}}

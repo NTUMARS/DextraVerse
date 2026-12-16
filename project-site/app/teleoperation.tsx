@@ -8,6 +8,14 @@ const configurations = [
   { file: 'spacemouse-rl', label: 'SpaceMouse + RL Policy', comparison: 'SpaceMouse + RL', ranks: [1, 1, 3, 1] },
 ];
 
+const tasks = [
+  { file: 'bulb', label: 'Light bulb', views: 2 },
+  { file: 'cubes', label: 'Rubik\u2019s cube', views: 2 },
+  { file: 'cup', label: 'Paper cups', views: 1 },
+  { file: 'spool', label: 'Filament spool', views: 1 },
+  { file: 'zipper', label: 'Zipper', views: 1 },
+];
+
 export function Teleoperation() {
   return <section className="section teleoperation-section" id="teleoperation" aria-labelledby="teleoperation-title">
     <h2 id="teleoperation-title">Flexible Teleoperation. <em>Efficient Collection.</em></h2>
@@ -48,6 +56,18 @@ export function Teleoperation() {
             </TableRow>)}</TableBody>
           </Table>
         </div>
+      </div>
+    </div>
+    <div className="teleoperation-tasks" aria-labelledby="teleoperation-tasks-title">
+      <h3 id="teleoperation-tasks-title">Teleoperated dexterous tasks</h3>
+      <div className="teleoperation-task-grid">
+        {tasks.map(task => <figure className={`teleoperation-video teleoperation-task${task.views === 2 ? ' two-view' : ''}`} key={task.file}>
+          <video controls playsInline muted loop preload="none"
+            src={assetUrl(`/media/teleoperation/tasks/${task.file}.mp4`)}
+            poster={assetUrl(`/media/teleoperation/tasks/${task.file}.jpg`)}
+            aria-label={`${task.label} teleoperation, ${task.views === 2 ? 'front and side views' : 'front view'}`} />
+          <figcaption>{task.label}{task.views === 2 && <span> Front and side views, synchronized</span>}</figcaption>
+        </figure>)}
       </div>
     </div>
   </section>;
