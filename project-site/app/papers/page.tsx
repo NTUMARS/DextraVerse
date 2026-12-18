@@ -41,6 +41,7 @@ const SECTIONS: { title: string; papers: Paper[] }[] = [
     authors: 'Jindou Jia, Gen Li, Xiangyu Chen, Tuo An, Yuxuan Hu, Jingliang Li, Xinying Guo, Jianfei Yang',
     venue: 'RSS 2026',
     note: 'Available as an imitation-learning policy (A2A) in DextraVerse.',
+    image: '/media/papers/a2a.jpg',
     links: [
       { label: 'arXiv', href: 'https://arxiv.org/abs/2602.07322' },
       { label: 'Proceedings', href: 'https://www.roboticsproceedings.org/rss22/p209.html' },
